@@ -16,7 +16,7 @@ def yemot_ai():
     
     try:
         response = requests.post(url, json=payload).json()
-        ai_reply = response['candidates']['content']['parts']['text'].replace('"', '').replace('*', '').replace('\n', ' ')
+        ai_reply = response['candidates'][0]['content']['parts'][0]['text'].replace('"', '').replace('*', '').replace('\n', ' ')
     except Exception:
         ai_reply = "מצטער, חלה שגיאה. נסו שוב."
 
